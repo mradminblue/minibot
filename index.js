@@ -30,6 +30,9 @@ const proxy = createProxyMiddleware({
 
 app.use('/', proxy)
 
+/*const server = app.listen(process.env.PORT || 3000, () =>
+  console.log('Proxy live'))*/
 const server = app.listen(process.env.PORT || 3000, () =>
-  console.log('Proxy live'))
+  console.log('Proxy live on', process.env.PORT))
 server.on('upgrade', proxy.upgrade)
+
